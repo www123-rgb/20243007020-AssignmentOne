@@ -1,14 +1,14 @@
 package com.example.assignmentone;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
- * Home screen of CampusLife: a banner and four image buttons for the four
- * student service areas.
+ * Home screen of CampusLife: a banner and four image buttons that open the
+ * detail page for Facilities, Events, Clubs or Support.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -25,14 +25,24 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // One listener for all four buttons. The tag of each button in the XML
+        // layout is its index into the arrays, so no if/switch is needed here.
+        View.OnClickListener listener = view -> openDetail(view);
+
         for (int id : BUTTON_IDS) {
-            findViewById(id).setOnClickListener(this::onTopicClicked);
+            findViewById(id).setOnClickListener(listener);
         }
     }
 
-    /** Temporary handler used to check that each button is wired up. */
-    private void onTopicClicked(View view) {
-        String topic = view.getContentDescription().toString();
-        Toast.makeText(this, topic + " clicked", Toast.LENGTH_SHORT).show();
+    /**
+     * Starts the detail screen for whichever button was tapped.
+     *
+     * @param view the ImageButton that was clicked
+     */
+    private void openDetail(View view) {
+        Intent intent = new Intent(this, DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_TOPIC_INDEX, Integer.parseInt(view.getTag().toString()));
+        intent.putExtra(DetailActivity.EXTRA_TOPIC_NAME, view.getContentDescription().toString());
+        startActivity(intent);
     }
 }
