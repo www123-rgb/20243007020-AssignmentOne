@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AssignmentOne</string>
+    <string name="app_name">CampusLife</string>
 
     <string name="banner_title">Welcome to CampusLife - Your Pocket Guide to University of Waikato</string>
     <string name="banner_description">Students on the University of Waikato campus</string>
@@ -10,4 +10,6 @@
     <string name="clubs">Clubs</string>
     <string name="support">Support</string>
 
+    <string name="placeholder_title">This is a title</string>
+    <string name="placeholder_content">This is content</string>
 </resources>
